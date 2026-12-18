@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — Suit-Cycle Duel</title>
+<meta name="description" content="Read the Keeper's intent, counter the suit, chain combos. A complete original card duel.">
+<link rel="stylesheet" href="./src/table.css">
+</head>
+<body>
+<main id="table" aria-label="Ember and Tide card duel table">
+  <header id="topbar">
+    <div class="brand">🔥 EMBER <span>&amp;</span> TIDE 🌊</div>
+    <div id="round-pill" class="pill">ROUND 1</div>
+    <div id="timer-pill" class="pill timer">⏱ 1:00</div>
+    <div id="combo-pill" class="pill combo hidden">COMBO ×2</div>
+    <div class="top-actions">
+      <button id="help-btn" type="button">? How to play</button>
+      <button id="mute-btn" type="button">🔊 Sound</button>
+    </div>
+  </header>
+
+  <section id="keeper-zone" aria-label="The Keeper">
+    <div class="fighter keeper">
+      <div class="avatar keeper-avatar" aria-hidden="true">🏮</div>
+      <div class="fighter-meta">
+        <div class="fighter-name">THE KEEPER <span id="keeper-shield" class="shield hidden">🛡 0</span></div>
+        <div class="hp-bar"><div id="keeper-hp-fill" class="hp-fill keeper-fill"></div></div>
+        <div id="keeper-hp-text" class="hp-text">30 / 30 HP</div>
+      </div>
+    </div>
+    <div id="keeper-hand" class="mini-hand" aria-label="Keeper hand, face up"></div>
+    <div id="keeper-deck" class="deck-stack" aria-hidden="true"><span id="keeper-deck-count">35</span></div>
+  </section>
+
+  <section id="arena" aria-label="Clash arena">
+    <div id="intent-banner">The Keeper is choosing…</div>
+    <div id="clash-row">
+      <div id="clash-keeper" class="clash-slot"></div>
+      <div id="vs-badge">VS</div>
+      <div id="clash-player" class="clash-slot"></div>
+    </div>
+    <div id="arena-message" role="status" aria-live="polite">Counter the Keeper's suit: Ember burns Leaf, Leaf roots Stone, Stone dams Tide, Tide douses Ember.</div>
+    <div id="damage-layer" aria-hidden="true"></div>
+  </section>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div class="fighter player">
+      <div class="avatar player-avatar" aria-hidden="true">🪔</div>
+      <div class="fighter-meta">
+        <div class="fighter-name">YOU <span id="player-shield" class="shield hidden">🛡 0</span></div>
+        <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div></div>
+        <div id="player-hp-text" class="hp-text">30 / 30 HP</div>
+      </div>
+      <div id="energy-box" aria-label="Lantern energy">
+        <div id="energy-pips"></div>
+        <div id="energy-text">5 lanterns</div>
+      </div>
+    </div>
+    <div id="player-hand" class="big-hand" aria-label="Your cards"></div>
+    <div id="action-column">
+      <button id="play-btn" type="button" disabled>⚔ Play card</button>
+      <button id="discard-btn" type="button">♻ Discard +2 🏮</button>
+      <button id="pass-btn" type="button">Pass round</button>
+      <div id="score-box">Score <strong id="score-value">0</strong></div>
+    </div>
+  </section>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-art" aria-hidden="true">🔥🌊</div>
+      <h1 id="overlay-title">EMBER &amp; TIDE</h1>
+      <p id="overlay-sub">Read the Keeper's intent. Counter the suit. Burn the rest.</p>
+      <div id="cycle-diagram" aria-label="Suit cycle">
+        <span class="cycle-suit ember">🔥 Ember</span><span class="cycle-arrow">burns →</span>
+        <span class="cycle-suit leaf">🌿 Leaf</span><span class="cycle-arrow">roots →</span>
+        <span class="cycle-suit stone">⛰ Stone</span><span class="cycle-arrow">dams →</span>
+        <span class="cycle-suit tide">🌊 Tide</span><span class="cycle-arrow">douses →</span>
+        <span class="cycle-suit ember">🔥</span>
+      </div>
+      <ul id="howto-list">
+        <li>🏮 Pay lanterns to play a card. Countering the Keeper's suit adds <strong>+3 power</strong>.</li>
+        <li>⚔ Higher power deals the margin + 2 damage. Chain wins in one suit for <strong>combo</strong> damage, or echo last round's value for +3.</li>
+        <li>✨ 9s and 10s carry gifts: burn, heal, draw, shield. Discard once a round for +2 lanterns.</li>
+        <li>⌨ Keys 1–5 pick a card, Enter plays, D discards, H help, M mute.</li>
+      </ul>
+      <div id="difficulty-row" role="group" aria-label="Difficulty">
+        <button type="button" class="diff-btn" data-diff="casual">Casual</button>
+        <button type="button" class="diff-btn selected" data-diff="keeper">Keeper</button>
+        <button type="button" class="diff-btn" data-diff="master">Master</button>
+      </div>
+      <button id="start-btn" type="button">▶ Start the duel</button>
+      <p id="overlay-foot">First to drop the other to 0 HP wins the lantern.</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
