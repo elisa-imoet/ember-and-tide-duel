@@ -257,3 +257,13 @@ button { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 12px rgba(0,0,0,
 #arena-message { max-width: 650px; margin-inline: auto; }
 .clash-slot .card .card-name { margin-top: -3px; }
 .clash-slot .card .gift { position: relative; z-index: 1; margin-top: -1px; }
+
+/* photorealistic lantern table edition */
+body{background:linear-gradient(rgba(3,22,31,.58),rgba(3,22,31,.72)),url('../assets/table-bg.jpg') center/cover fixed}
+#arena{background:linear-gradient(rgba(5,28,39,.38),rgba(5,28,39,.62));backdrop-filter:blur(1px)}
+.card.ember{background:radial-gradient(circle at 50% 42%,#fff7d6,#ffd39b 45%,#f6e2bb)}
+.card.tide{background:radial-gradient(circle at 50% 42%,#eefcff,#b9e7f4 45%,#f3e2bb)}
+.card.leaf{background:radial-gradient(circle at 50% 42%,#f4ffe8,#cdeeb4 45%,#f3e2bb)}
+.card.stone{background:radial-gradient(circle at 50% 42%,#f7f0ff,#d8c9f2 45%,#f3e2bb)}
+.card .suit-icon{font-size:42px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
+#intent-banner{font-size:28px;box-shadow:0 0 28px rgba(255,122,92,.45)}

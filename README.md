@@ -14,7 +14,9 @@ Enter to play, D to discard, H for help, M to mute. Three difficulties,
 under `game/` with no build step and no network requests. The royal lantern
 table adds a permanent suit-cycle panel and a live power forecast that breaks
 down counter, combo and echo bonuses against the Keeper's telegraphed range,
-plus deck/discard counts and difficulty at a glance.
+plus deck/discard counts and difficulty at a glance. The photorealistic
+lantern-table edition adds a rich felt-and-lantern backdrop and glossy
+suit-tinted foil cards while keeping every marker readable.
 
 Source split by job: `game/src/cards.js` (suits, costs, gifts),
 `game/src/engine.js` (rules, intent, Keeper AI), `game/src/render.js`
