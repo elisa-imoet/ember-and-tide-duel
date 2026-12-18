@@ -1,6 +1,7 @@
 // DOM rendering for Ember & Tide: cards with huge values and colour+shape suits,
 // HP bars, intent banner, clash slots, combo marker, timer and overlays.
 import { SUITS, counters } from './cards.js';
+import { powerBreakdown } from './engine.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -50,6 +51,9 @@ export function renderTable(state, handlers = {}) {
   combo.classList.toggle('hidden', state.combo < 2);
   if (state.combo >= 2) combo.textContent = `🔥 COMBO ×${state.combo}`;
   el('score-value').textContent = String(state.score);
+  el('difficulty-pill').textContent = `◆ ${state.diff.label.toUpperCase()}`;
+  el('player-deck-count').textContent = String(state.player.deck.length);
+  el('player-discard-count').textContent = String(state.player.discard.length);
   renderFighter(state, 'keeper');
   renderFighter(state, 'player');
   el('keeper-deck-count').textContent = String(state.keeper.deck.length);
@@ -91,6 +95,27 @@ export function renderTable(state, handlers = {}) {
 
   if (state.message) el('arena-message').textContent = state.message;
   const selected = state.player.hand.find((c) => c.id === state.selectedId);
+  const forecastMain = el('forecast-main');
+  const forecastDetail = el('forecast-detail');
+  const forecastVerdict = el('forecast-verdict');
+  if (selected && intent && state.phase === 'aim') {
+    const foe = { suit: intent.suit, value: intent.low };
+    const mine = powerBreakdown(state, selected, foe, 'player');
+    const keeperBonus = counters(intent.suit, selected.suit) ? 3 : 0;
+    const keeperLow = intent.low + keeperBonus;
+    const keeperHigh = intent.high + keeperBonus;
+    forecastMain.textContent = `${SUITS[selected.suit].icon} ${selected.name} = ${mine.power} POWER`;
+    forecastDetail.textContent = `${mine.parts.map((part) => part.label).join(' + ')}  vs Keeper ${keeperLow}–${keeperHigh}`;
+    forecastVerdict.textContent = mine.power > keeperHigh ? '✓ GUARANTEED WIN'
+      : mine.power > keeperLow ? '◐ WINNING RANGE' : '⚠ RISKY — FIND A COUNTER';
+    forecastVerdict.className = mine.power > keeperHigh ? 'verdict-win'
+      : mine.power > keeperLow ? 'verdict-range' : 'verdict-risk';
+  } else {
+    forecastMain.textContent = state.phase === 'over' ? 'Duel complete' : 'Pick a card';
+    forecastDetail.textContent = 'Counter, combo and echo bonuses appear here.';
+    forecastVerdict.textContent = 'READ THE INTENT';
+    forecastVerdict.className = '';
+  }
   el('play-btn').disabled = !(state.phase === 'aim' && selected && selected.cost <= state.energy);
   el('discard-btn').disabled = !(state.phase === 'aim' && !state.discardedThisRound);
   el('pass-btn').disabled = state.phase !== 'aim';

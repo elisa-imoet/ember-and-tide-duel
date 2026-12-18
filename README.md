@@ -11,7 +11,10 @@ First to drop the other from 30 HP to 0 wins the lantern.
 Play: `node serve.ts`, then open http://localhost:8080. Mouse or keys 1–5,
 Enter to play, D to discard, H for help, M to mute. Three difficulties,
 60-second round timer, WebAudio synth sounds, fully offline static files
-under `game/` with no build step and no network requests.
+under `game/` with no build step and no network requests. The royal lantern
+table adds a permanent suit-cycle panel and a live power forecast that breaks
+down counter, combo and echo bonuses against the Keeper's telegraphed range,
+plus deck/discard counts and difficulty at a glance.
 
 Source split by job: `game/src/cards.js` (suits, costs, gifts),
 `game/src/engine.js` (rules, intent, Keeper AI), `game/src/render.js`

@@ -14,6 +14,7 @@
     <div id="round-pill" class="pill">ROUND 1</div>
     <div id="timer-pill" class="pill timer">⏱ 1:00</div>
     <div id="combo-pill" class="pill combo hidden">COMBO ×2</div>
+    <div id="difficulty-pill" class="pill difficulty">KEEPER</div>
     <div class="top-actions">
       <button id="help-btn" type="button">? How to play</button>
       <button id="mute-btn" type="button">🔊 Sound</button>
@@ -30,10 +31,24 @@
       </div>
     </div>
     <div id="keeper-hand" class="mini-hand" aria-label="Keeper hand, face up"></div>
-    <div id="keeper-deck" class="deck-stack" aria-hidden="true"><span id="keeper-deck-count">35</span></div>
+    <div id="keeper-deck" class="deck-stack" aria-label="Keeper deck"><span id="keeper-deck-count">35</span><small>DECK</small></div>
   </section>
 
   <section id="arena" aria-label="Clash arena">
+    <aside class="arena-panel cycle-panel" aria-label="Suit cycle">
+      <h2>SUIT CYCLE</h2>
+      <div><span class="cycle-chip ember">🔥 EMBER</span><b>›</b><span class="cycle-chip leaf">🌿 LEAF</span></div>
+      <div><span class="cycle-chip leaf">🌿 LEAF</span><b>›</b><span class="cycle-chip stone">⛰ STONE</span></div>
+      <div><span class="cycle-chip stone">⛰ STONE</span><b>›</b><span class="cycle-chip tide">🌊 TIDE</span></div>
+      <div><span class="cycle-chip tide">🌊 TIDE</span><b>›</b><span class="cycle-chip ember">🔥 EMBER</span></div>
+      <p>Counter = <strong>+3 POWER</strong></p>
+    </aside>
+    <aside class="arena-panel forecast-panel" aria-label="Power forecast">
+      <h2>POWER FORECAST</h2>
+      <div id="forecast-main">Pick a card</div>
+      <div id="forecast-detail">Counter, combo and echo bonuses appear here.</div>
+      <div id="forecast-verdict">READ THE INTENT</div>
+    </aside>
     <div id="intent-banner">The Keeper is choosing…</div>
     <div id="clash-row">
       <div id="clash-keeper" class="clash-slot"></div>
@@ -63,6 +78,7 @@
       <button id="discard-btn" type="button">♻ Discard +2 🏮</button>
       <button id="pass-btn" type="button">Pass round</button>
       <div id="score-box">Score <strong id="score-value">0</strong></div>
+      <div id="pile-box">Deck <strong id="player-deck-count">35</strong> · Discard <strong id="player-discard-count">0</strong></div>
     </div>
   </section>
 
